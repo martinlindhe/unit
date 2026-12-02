@@ -14,8 +14,8 @@ const (
 	Nanoampere                  = Ampere * 1e-9
 	Microampere                 = Ampere * 1e-6
 	Milliampere                 = Ampere * 1e-3
-	Deciampere                  = Ampere * 1e-2
-	Centiampere                 = Ampere * 1e-1
+	Centiampere                 = Ampere * 1e-2
+	Deciampere                  = Ampere * 1e-1
 	Ampere      ElectricCurrent = 1e0
 	Decaampere                  = Ampere * 1e1
 	Hectoampere                 = Ampere * 1e2

@@ -16,8 +16,8 @@ func TestElectricCurrent(t *testing.T) {
 	assertFloatEqual(t, 1e3, (1 * Milliampere).Microamperes())
 
 	assertFloatEqual(t, 1e3, (1 * Ampere).Milliamperes())
-	assertFloatEqual(t, 1e2, (1 * Ampere).Deciamperes())
-	assertFloatEqual(t, 1e1, (1 * Ampere).Centiamperes())
+	assertFloatEqual(t, 1e2, (1 * Ampere).Centiamperes())
+	assertFloatEqual(t, 1e1, (1 * Ampere).Deciamperes())
 	assertFloatEqual(t, 1e0, (1 * Ampere).Amperes())
 	assertFloatEqual(t, 1e-1, (1 * Ampere).Decaamperes())
 	assertFloatEqual(t, 1e-2, (1 * Ampere).Hectoamperes())
