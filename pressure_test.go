@@ -64,5 +64,8 @@ func TestPressure(t *testing.T) {
 	// 1 psi is 1 lbf on a square inch
 	assertFloatEqual(t, 6894.757293168362, (1 * PoundsPerSquareInch).Pascals())
 	assertFloatEqual(t, (1*PoundForce).Newtons()/(0.0254*0.0254), (1 * PoundsPerSquareInch).Pascals())
-	assertFloatEqual(t, 2.9529980164712323, (10000 * Pascal).InchOfMercury())
+	assertFloatEqual(t, 2.952998330101009, (10000 * Pascal).InchOfMercury())
+	// 1 inHg is the pressure of 1 inch of mercury (13595.1 kg/m³) at standard gravity
+	assertFloatEqual(t, 3386.388640341, (1 * InchOfMercury).Pascals())
+	assertFloatEqual(t, 13595.1*(1*StandardGravity).MetersPerSecondSquared()*(1*Inch).Meters(), (1 * InchOfMercury).Pascals())
 }
