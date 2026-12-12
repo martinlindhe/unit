@@ -55,7 +55,7 @@ const (
 	TechAtmosphere      = Pascal * 9.80665 * 1e4
 	Torr                = Atmosphere / 760
 	PoundsPerSquareInch = Pascal * 6894.757293168362 // 4.4482216152605 N / (0.0254 m)²
-	InchOfMercury       = Pascal * 3386.389
+	InchOfMercury       = Pascal * 3386.388640341    // 0.0254 m * 13595.1 kg/m³ (mercury) * 9.80665 m/s²
 )
 
 // Yoctopascals returns the pressure in yPa
