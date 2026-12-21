@@ -56,7 +56,7 @@ const (
 	YottawattHour Energy = wattHour * 1e24
 
 	// constant from https://en.wikipedia.org/wiki/Calorie#Definitions
-	Gramcalorie = Joule * 4.184
+	Gramcalorie = Joule * 4.184 // Thermochemical calorie
 	Kilocalorie = Gramcalorie * 1e3
 	Megacalorie = Gramcalorie * 1e6
 )
