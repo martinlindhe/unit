@@ -5,6 +5,10 @@ type Pressure Unit
 
 // ...
 const (
+	// Untyped base value in pascals. Untyped constants are evaluated exactly, so
+	// the units derived from it are rounded to float64 only once.
+	bar = 1e5
+
 	// SI derived
 	Yoctopascal          = Pascal * 1e-24
 	Zeptopascal          = Pascal * 1e-21
@@ -29,27 +33,27 @@ const (
 	Yottapascal          = Pascal * 1e24
 
 	// non-SI
-	Yoctobar = Bar * 1e-24
-	Zeptobar = Bar * 1e-21
-	Attobar  = Bar * 1e-18
-	Femtobar = Bar * 1e-15
-	Picobar  = Bar * 1e-12
-	Nanobar  = Bar * 1e-9
-	Microbar = Bar * 1e-6
-	Millibar = Bar * 1e-3
-	Centibar = Bar * 1e-2
-	Decibar  = Bar * 1e-1
-	Bar      = Pascal * 1e5
-	Decabar  = Bar * 1e1
-	Hectobar = Bar * 1e2
-	Kilobar  = Bar * 1e3
-	Megabar  = Bar * 1e6
-	Gigabar  = Bar * 1e9
-	Terabar  = Bar * 1e12
-	Petabar  = Bar * 1e15
-	Exabar   = Bar * 1e18
-	Zettabar = Bar * 1e21
-	Yottabar = Bar * 1e24
+	Yoctobar Pressure = bar * 1e-24
+	Zeptobar Pressure = bar * 1e-21
+	Attobar  Pressure = bar * 1e-18
+	Femtobar Pressure = bar * 1e-15
+	Picobar  Pressure = bar * 1e-12
+	Nanobar  Pressure = bar * 1e-9
+	Microbar Pressure = bar * 1e-6
+	Millibar Pressure = bar * 1e-3
+	Centibar Pressure = bar * 1e-2
+	Decibar  Pressure = bar * 1e-1
+	Bar      Pressure = bar
+	Decabar  Pressure = bar * 1e1
+	Hectobar Pressure = bar * 1e2
+	Kilobar  Pressure = bar * 1e3
+	Megabar  Pressure = bar * 1e6
+	Gigabar  Pressure = bar * 1e9
+	Terabar  Pressure = bar * 1e12
+	Petabar  Pressure = bar * 1e15
+	Exabar   Pressure = bar * 1e18
+	Zettabar Pressure = bar * 1e21
+	Yottabar Pressure = bar * 1e24
 
 	Atmosphere          = Pascal * 101325
 	TechAtmosphere      = Pascal * 9.80665 * 1e4
