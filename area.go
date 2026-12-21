@@ -5,6 +5,12 @@ type Area Unit
 
 // ...
 const (
+
+	// Untyped base value in square meters, see inch and foot in length.go. Untyped
+	// constants are evaluated exactly, so the units derived from it are rounded to
+	// float64 only once.
+	squareFoot = foot * foot
+
 	// SI
 	SquareYoctometer      = SquareMeter * 1e-48
 	SquareZeptometer      = SquareMeter * 1e-42
@@ -29,12 +35,12 @@ const (
 	SquareYottameter      = SquareMeter * 1e48
 
 	// US
-	SquareInch = SquareMeter * Area(Inch*Inch)
+	SquareInch Area = inch * inch
 
-	SquareFoot = SquareInch * 144
-	SquareYard = SquareFoot * 9
-	Acre       = SquareYard * 4840
-	SquareMile = Acre * 640
+	SquareFoot Area = squareFoot
+	SquareYard Area = squareFoot * 9
+	Acre       Area = squareFoot * 43560
+	SquareMile Area = squareFoot * 43560 * 640
 
 	// TW — exact SI conversions (Wikipedia "Taiwanese units of measurement")
 	// Multiply then divide (left-associative) so integer literals stay exact;
@@ -49,8 +55,8 @@ const (
 	TWJia      = SquareMeter * 1173600 / 121
 
 	// imperial
-	SquareRod = SquareFoot * 272.25
-	Rood      = SquareYard * 1210
+	SquareRod Area = squareFoot * 272.25
+	Rood      Area = squareFoot * 10890
 
 	// aliases
 	Centiare    = SquareMeter
