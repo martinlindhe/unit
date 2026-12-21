@@ -46,8 +46,9 @@ const (
 	Link    Length = foot * 66 / 100
 	Furlong Length = foot * 660
 	Mile    Length = foot * 5280
+	USCable Length = foot * 720 // 120 fathoms, 219.456 m
 
-	// US maritime
+	// maritime
 	Fathom       Length = foot * 6
 	Cable               = NauticalMile / 10
 	NauticalMile        = Meter * 1852
@@ -234,6 +235,11 @@ func (l Length) Fathoms() float64 {
 // Cables returns the length in cable
 func (l Length) Cables() float64 {
 	return float64(l / Cable)
+}
+
+// USCables returns the length in US cable
+func (l Length) USCables() float64 {
+	return float64(l / USCable)
 }
 
 // NauticalMiles returns the length in nm
