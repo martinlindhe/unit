@@ -31,21 +31,26 @@ const (
 	Ronnameter              = Meter * 1e27
 	Quettameter             = Meter * 1e30
 
+	// Untyped base values in meters. Untyped constants are evaluated exactly, so
+	// the units derived from them are rounded to float64 only once.
+	inch = 0.0254
+	foot = inch * 12
+
 	// US
-	Inch    = Meter * 0.0254
-	Hand    = Inch * 4
-	Foot    = Inch * 12
-	Yard    = Foot * 3
-	Rod     = Yard * 5.5
-	Chain   = Rod * 4
-	Link    = Chain / 100
-	Furlong = Chain * 10
-	Mile    = Foot * 5280
+	Inch    Length = inch
+	Hand    Length = inch * 4
+	Foot    Length = foot
+	Yard    Length = foot * 3
+	Rod     Length = foot * 16.5
+	Chain   Length = foot * 66
+	Link    Length = foot * 66 / 100
+	Furlong Length = foot * 660
+	Mile    Length = foot * 5280
 
 	// US maritime
-	Fathom       = Foot * 6
-	Cable        = NauticalMile / 10
-	NauticalMile = Meter * 1852
+	Fathom       Length = foot * 6
+	Cable               = NauticalMile / 10
+	NauticalMile        = Meter * 1852
 
 	// space
 	LunarDistance    = Kilometer * 384400
