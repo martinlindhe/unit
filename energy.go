@@ -5,6 +5,10 @@ type Energy Unit
 
 // ...
 const (
+	// Untyped base value in joules. Untyped constants are evaluated exactly, so
+	// the units derived from it are rounded to float64 only once.
+	wattHour = 3600
+
 	// SI
 	Yoctojoule        = Joule * 1e-24
 	Zeptojoule        = Joule * 1e-21
@@ -29,27 +33,27 @@ const (
 	Yottajoule        = Joule * 1e24
 
 	// SI-derived
-	YoctowattHour = WattHour * 1e-24
-	ZeptowattHour = WattHour * 1e-21
-	AttowattHour  = WattHour * 1e-18
-	FemtowattHour = WattHour * 1e-15
-	PicowattHour  = WattHour * 1e-12
-	NanowattHour  = WattHour * 1e-9
-	MicrowattHour = WattHour * 1e-6
-	MilliwattHour = WattHour * 1e-3
-	CentiwattHour = WattHour * 1e-2
-	DeciwattHour  = WattHour * 1e-1
-	WattHour      = Joule * 3600
-	DecawattHour  = WattHour * 1e1
-	HectowattHour = WattHour * 1e2
-	KilowattHour  = WattHour * 1e3
-	MegawattHour  = WattHour * 1e6
-	GigawattHour  = WattHour * 1e9
-	TerawattHour  = WattHour * 1e12
-	PetawattHour  = WattHour * 1e15
-	ExawattHour   = WattHour * 1e18
-	ZettawattHour = WattHour * 1e21
-	YottawattHour = WattHour * 1e24
+	YoctowattHour Energy = wattHour * 1e-24
+	ZeptowattHour Energy = wattHour * 1e-21
+	AttowattHour  Energy = wattHour * 1e-18
+	FemtowattHour Energy = wattHour * 1e-15
+	PicowattHour  Energy = wattHour * 1e-12
+	NanowattHour  Energy = wattHour * 1e-9
+	MicrowattHour Energy = wattHour * 1e-6
+	MilliwattHour Energy = wattHour * 1e-3
+	CentiwattHour Energy = wattHour * 1e-2
+	DeciwattHour  Energy = wattHour * 1e-1
+	WattHour      Energy = wattHour
+	DecawattHour  Energy = wattHour * 1e1
+	HectowattHour Energy = wattHour * 1e2
+	KilowattHour  Energy = wattHour * 1e3
+	MegawattHour  Energy = wattHour * 1e6
+	GigawattHour  Energy = wattHour * 1e9
+	TerawattHour  Energy = wattHour * 1e12
+	PetawattHour  Energy = wattHour * 1e15
+	ExawattHour   Energy = wattHour * 1e18
+	ZettawattHour Energy = wattHour * 1e21
+	YottawattHour Energy = wattHour * 1e24
 
 	// constant from https://en.wikipedia.org/wiki/Calorie#Definitions
 	Gramcalorie = Joule * 4.184

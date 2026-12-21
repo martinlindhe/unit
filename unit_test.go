@@ -22,6 +22,7 @@ func TestExactConstants(t *testing.T) {
 	assertExact(t, "Mile", 1609.344, float64(Mile))
 	assertExact(t, "AvoirdupoisPound", 0.45359237, float64(AvoirdupoisPound))
 	assertExact(t, "Acre", 4046.8564224, float64(Acre))
+	assertExact(t, "NanowattHour", 3.6e-6, float64(NanowattHour))
 }
 
 // assertFloatEqual asserts that the actual float64 value is within
