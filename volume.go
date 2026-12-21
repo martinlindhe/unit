@@ -222,6 +222,11 @@ func (v Volume) Zettaliters() float64 {
 	return float64(v / Zettaliter)
 }
 
+// Yottaliters returns the volume in Yl
+func (v Volume) Yottaliters() float64 {
+	return float64(v / Yottaliter)
+}
+
 // CubicYoctometers returns the volume in ym³
 func (v Volume) CubicYoctometers() float64 {
 	return float64(v / CubicYoctometer)
