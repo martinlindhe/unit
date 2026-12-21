@@ -56,13 +56,6 @@ f := unit.FromFahrenheit(100)
 fmt.Println("100 fahrenheit in celsius = ", f.Celsius())
 ```
 
-
-## Future work
-
-Please note the resulting precision is limited to the float64 type.
-Big decimal version is being tracked in https://github.com/martinlindhe/unit/issues/3
-
-
 ## License
 
 Under [MIT](LICENSE)
