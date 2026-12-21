@@ -20,13 +20,28 @@ ft := 1 * unit.Foot
 fmt.Println(ft.Feet(), "feet is", ft.Meters(), "meters")
 ```
 
-To use your own data type, you need to convert to the base unit first (eg Length, Speed etc):
+To convert a variable, convert it to the unit's type first (eg Length, Speed etc):
 ```go
-type MyUnit int
-
-n := MyUnit(2)
-ft := Length(n) * Foot
+n := 2
+ft := unit.Length(n) * unit.Foot
 fmt.Println(ft.Feet(), "feet is", ft.Meters(), "meters")
+```
+
+
+## Custom units
+
+Define a constant from an existing unit, and a function to convert back:
+```go
+const Parsec = unit.AstronomicalUnit * (648000 / math.Pi)
+
+func ToParsecs(l unit.Length) float64 {
+	return float64(l / Parsec)
+}
+
+fmt.Printf("8 parsecs is %.2f light years\n", (8 * Parsec).LightYears())
+fmt.Printf("4 light years is %.2f parsecs\n", ToParsecs(4*unit.LightYear))
+// 8 parsecs is 26.09 light years
+// 4 light years is 1.23 parsecs
 ```
 
 
