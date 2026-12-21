@@ -99,3 +99,11 @@ func TestVolume(t *testing.T) {
 	assertFloatEqual(t, 0.22702074606721398, (1 * Liter).USDryGallons())
 	assertFloatEqual(t, 1.8161659685377118, (1 * Liter).USDryPints())
 }
+
+func TestImperialSpoons(t *testing.T) {
+	assertExact(t, "ImperialTableSpoon", 17.7581640625e-6, float64(ImperialTableSpoon))
+	assertFloatEqual(t, 1, (1 * ImperialTableSpoon).ImperialTableSpoons())
+	assertFloatEqual(t, 1, (1 * ImperialTeaSpoon).ImperialTeaSpoons())
+	assertFloatEqual(t, 3, (1 * ImperialTableSpoon).ImperialTeaSpoons())
+	assertFloatEqual(t, 1.6, (1 * ImperialFluidOunce).ImperialTableSpoons())
+}

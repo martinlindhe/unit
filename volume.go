@@ -61,7 +61,10 @@ const (
 	Zettaliter Volume = liter * 1e21
 	Yottaliter Volume = liter * 1e24
 
-	Zepoliter = Zeptoliter // Deprecated (typo)
+	// Zepoliter is a misspelling of Zeptoliter.
+	//
+	// Deprecated: use Zeptoliter.
+	Zepoliter = Zeptoliter
 
 	// US
 	CubicInch    Volume = cubicInch
@@ -122,7 +125,9 @@ func (v Volume) Zeptoliters() float64 {
 	return float64(v / Zeptoliter)
 }
 
-// Deprecated (typo)
+// Zepoliters is a misspelling of Zeptoliters.
+//
+// Deprecated: use Zeptoliters.
 func (v Volume) Zepoliters() float64 {
 	return v.Zeptoliters()
 }
@@ -392,24 +397,24 @@ func (v Volume) ImperialBushels() float64 {
 	return float64(v / ImperialBushel)
 }
 
-// MetricTableSpoons returns the volume in metric/imperial tablespoons
+// MetricTableSpoons returns the volume in metric tablespoons
 func (v Volume) MetricTableSpoons() float64 {
 	return float64(v / MetricTableSpoon)
 }
 
-// MetricTeaSpoons returns the volume in metric/imperial teaspoons
+// MetricTeaSpoons returns the volume in metric teaspoons
 func (v Volume) MetricTeaSpoons() float64 {
 	return float64(v / MetricTeaSpoon)
 }
 
-// ImperialTableSpoons returns the volume in metric/imperial tablespoons
+// ImperialTableSpoons returns the volume in imperial tablespoons
 func (v Volume) ImperialTableSpoons() float64 {
-	return v.MetricTableSpoons()
+	return float64(v / ImperialTableSpoon)
 }
 
-// ImperialTeaSpoons returns the volume in metric/imperial teaspoons
+// ImperialTeaSpoons returns the volume in imperial teaspoons
 func (v Volume) ImperialTeaSpoons() float64 {
-	return v.MetricTeaSpoons()
+	return float64(v / ImperialTeaSpoon)
 }
 
 // AustralianTableSpoons returns the volume in Australian tablespoons
