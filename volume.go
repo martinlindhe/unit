@@ -30,7 +30,7 @@ const (
 
 	// SI derived
 	Yoctoliter = Liter * 1e-24
-	Zepoliter  = Liter * 1e-21
+	Zeptoliter = Liter * 1e-21
 	Attoliter  = Liter * 1e-18
 	Femtoliter = Liter * 1e-15
 	Picoliter  = Liter * 1e-12
@@ -50,6 +50,8 @@ const (
 	Exaliter   = Liter * 1e18
 	Zettaliter = Liter * 1e21
 	Yottaliter = Liter * 1e24
+
+	Zepoliter = Zeptoliter // Deprecated (typo)
 
 	// US
 	CubicInch    = Milliliter * 16.387064
@@ -107,7 +109,7 @@ func (v Volume) Yoctoliters() float64 {
 
 // Zepoliters returns the volume in zl
 func (v Volume) Zepoliters() float64 {
-	return float64(v / Zepoliter)
+	return float64(v / Zeptoliter)
 }
 
 // Attoliters returns the volume in al
