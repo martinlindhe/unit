@@ -7,6 +7,23 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
+// assertExact asserts that the actual float64 value is exactly the same, without tolerance
+func assertExact(t *testing.T, name string, expected, actual float64) {
+	t.Helper()
+	if actual != expected {
+		t.Errorf("%s: want %.17g, got %.17g", name, expected, actual)
+	}
+}
+
+func TestExactConstants(t *testing.T) {
+	assertExact(t, "Inch", 0.0254, float64(Inch))
+	assertExact(t, "Foot", 0.3048, float64(Foot))
+	assertExact(t, "Yard", 0.9144, float64(Yard))
+	assertExact(t, "Mile", 1609.344, float64(Mile))
+	assertExact(t, "AvoirdupoisPound", 0.45359237, float64(AvoirdupoisPound))
+	assertExact(t, "Acre", 4046.8564224, float64(Acre))
+}
+
 // assertFloatEqual asserts that the actual float64 value is within
 // two epsilons of the expected float64 value.
 func assertFloatEqual(t *testing.T, expected, actual float64, args ...interface{}) {
