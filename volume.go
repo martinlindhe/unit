@@ -107,9 +107,14 @@ func (v Volume) Yoctoliters() float64 {
 	return float64(v / Yoctoliter)
 }
 
-// Zepoliters returns the volume in zl
-func (v Volume) Zepoliters() float64 {
+// Zeptoliters returns the volume in zl
+func (v Volume) Zeptoliters() float64 {
 	return float64(v / Zeptoliter)
+}
+
+// Deprecated (typo)
+func (v Volume) Zepoliters() float64 {
+	return v.Zeptoliters()
 }
 
 // Attoliters returns the volume in al

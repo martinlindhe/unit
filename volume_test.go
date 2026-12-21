@@ -8,7 +8,7 @@ func TestVolume(t *testing.T) {
 
 	// SI derived
 	assertFloatEqual(t, 1e3, (1 * Zeptoliter).Yoctoliters())
-	assertFloatEqual(t, 1e3, (1 * Attoliter).Zepoliters())
+	assertFloatEqual(t, 1e3, (1 * Attoliter).Zeptoliters())
 	assertFloatEqual(t, 1e3, (1 * Femtoliter).Attoliters())
 	assertFloatEqual(t, 1e3, (1 * Picoliter).Femtoliters())
 	assertFloatEqual(t, 1e3, (1 * Nanoliter).Picoliters())
