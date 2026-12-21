@@ -35,7 +35,7 @@ func FromNewton(t float64) Temperature {
 
 // FromRankine converts temperature from °Ra to °K
 func FromRankine(t float64) Temperature {
-	return Temperature((t-491.67)*5/9 + 273.15)
+	return Temperature(t * 5 / 9)
 }
 
 // FromReaumur converts temperature from °Re to °K
@@ -75,7 +75,7 @@ func (t Temperature) Newton() float64 {
 
 // Rankine returns the temperature in °R
 func (t Temperature) Rankine() float64 {
-	return float64((t-273.15)*9/5 + 491.67)
+	return float64(t * 9 / 5)
 }
 
 // Reaumur returns the temperature in °Ré
