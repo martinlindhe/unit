@@ -69,6 +69,10 @@ const (
 	ImperialPeck       = ImperialGallon * 2
 	ImperialBushel     = ImperialPeck * 4
 
+	// imperial cooking
+	ImperialTableSpoon = ImperialFluidOunce * 5 / 8
+	ImperialTeaSpoon   = ImperialTableSpoon / 3
+
 	// metric cooking
 	MetricTableSpoon = Milliliter * 15
 	MetricTeaSpoon   = Milliliter * 5
@@ -94,10 +98,6 @@ const (
 
 	// misc
 	AustralianTableSpoon = Milliliter * 20
-
-	// aliases
-	ImperialTableSpoon = MetricTableSpoon
-	ImperialTeaSpoon   = MetricTeaSpoon
 )
 
 // Yoctoliters returns the volume in yl
