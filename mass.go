@@ -5,30 +5,36 @@ type Mass Unit
 
 // ...
 const (
+	// Untyped base values in kilograms. Untyped constants are evaluated exactly, so
+	// the units derived from them are rounded to float64 only once.
+	gram  = 1e-3
+	pound = 0.45359237
+	grain = pound / 7000
+
 	// SI
-	Yoctogram       = Gram * 1e-24
-	Zeptogram       = Gram * 1e-21
-	Attogram        = Gram * 1e-18
-	Femtogram       = Gram * 1e-15
-	Picogram        = Gram * 1e-12
-	Nanogram        = Gram * 1e-9
-	Microgram       = Gram * 1e-6
-	Milligram       = Gram * 1e-3
-	Centigram       = Gram * 1e-2
-	Decigram        = Gram * 1e-1
-	Gram            = Kilogram * 1e-3
-	Decagram        = Gram * 1e1
-	Hectogram       = Gram * 1e2
+	Yoctogram  Mass = gram * 1e-24
+	Zeptogram  Mass = gram * 1e-21
+	Attogram   Mass = gram * 1e-18
+	Femtogram  Mass = gram * 1e-15
+	Picogram   Mass = gram * 1e-12
+	Nanogram   Mass = gram * 1e-9
+	Microgram  Mass = gram * 1e-6
+	Milligram  Mass = gram * 1e-3
+	Centigram  Mass = gram * 1e-2
+	Decigram   Mass = gram * 1e-1
+	Gram       Mass = gram
+	Decagram   Mass = gram * 1e1
+	Hectogram  Mass = gram * 1e2
 	Kilogram   Mass = 1e0
-	Megagram        = Gram * 1e6
-	Gigagram        = Gram * 1e9
-	Teragram        = Gram * 1e12
-	Petagram        = Gram * 1e15
-	Exagram         = Gram * 1e18
-	Zettagram       = Gram * 1e21
-	Yottagram       = Gram * 1e24
-	Ronnagram       = Gram * 1e27
-	Quettagram      = Gram * 1e30
+	Megagram   Mass = gram * 1e6
+	Gigagram   Mass = gram * 1e9
+	Teragram   Mass = gram * 1e12
+	Petagram   Mass = gram * 1e15
+	Exagram    Mass = gram * 1e18
+	Zettagram  Mass = gram * 1e21
+	Yottagram  Mass = gram * 1e24
+	Ronnagram  Mass = gram * 1e27
+	Quettagram Mass = gram * 1e30
 
 	// non-SI
 	Tonne     = Megagram
@@ -40,20 +46,20 @@ const (
 	Exatonne  = Yottagram
 
 	// US, avoirdupois
-	TroyGrain          = Milligram * 64.79891
-	AvoirdupoisDram    = AvoirdupoisOunce / 16
-	AvoirdupoisOunce   = TroyGrain * 437.5
-	AvoirdupoisPound   = TroyGrain * 7000
-	UsStone            = AvoirdupoisPound * 14
-	UsQuarter          = ShortHundredweight / 4
-	ShortHundredweight = AvoirdupoisPound * 100
+	TroyGrain          Mass = grain
+	AvoirdupoisDram    Mass = pound / 256
+	AvoirdupoisOunce   Mass = pound / 16
+	AvoirdupoisPound   Mass = pound
+	UsStone            Mass = pound * 14
+	UsQuarter          Mass = pound * 25
+	ShortHundredweight Mass = pound * 100
 
 	// UK
-	UkStone           = Gram * 6350.29318
-	UkQuarter         = LongHundredweight / 4
-	LongHundredweight = UkStone * 8
-	TroyOunce         = TroyGrain * 480
-	TroyPound         = TroyGrain * 5760
+	UkStone           Mass = pound * 14
+	UkQuarter         Mass = pound * 28
+	LongHundredweight Mass = pound * 112
+	TroyOunce         Mass = grain * 480
+	TroyPound         Mass = grain * 5760
 
 	// aliases
 	CentalHundredweight   = ShortHundredweight // british
