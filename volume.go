@@ -5,6 +5,16 @@ type Volume Unit
 
 // ...
 const (
+	// Untyped base values in cubic meters. Untyped constants are
+	// evaluated exactly, so the units derived from them are rounded
+	// to float64 only once.
+	liter          = 1e-3
+	cubicInch      = inch * inch * inch
+	cubicFoot      = foot * foot * foot
+	imperialGallon = liter * 4.54609
+	usLiquidGallon = cubicInch * 231
+	usDryGallon    = cubicInch * 268.8025
+
 	// SI
 	CubicYoctometer        = CubicMeter * 1e-72
 	CubicZeptometer        = CubicMeter * 1e-63
@@ -29,77 +39,77 @@ const (
 	CubicYottameter        = CubicMeter * 1e72
 
 	// SI derived
-	Yoctoliter = Liter * 1e-24
-	Zeptoliter = Liter * 1e-21
-	Attoliter  = Liter * 1e-18
-	Femtoliter = Liter * 1e-15
-	Picoliter  = Liter * 1e-12
-	Nanoliter  = Liter * 1e-9
-	Microliter = Liter * 1e-6
-	Milliliter = Liter * 1e-3
-	Centiliter = Liter * 1e-2
-	Deciliter  = Liter * 1e-1
-	Liter      = CubicMeter * 1e-3
-	Decaliter  = Liter * 1e1
-	Hectoliter = Liter * 1e2
-	Kiloliter  = Liter * 1e3
-	Megaliter  = Liter * 1e6
-	Gigaliter  = Liter * 1e9
-	Teraliter  = Liter * 1e12
-	Petaliter  = Liter * 1e15
-	Exaliter   = Liter * 1e18
-	Zettaliter = Liter * 1e21
-	Yottaliter = Liter * 1e24
+	Yoctoliter Volume = liter * 1e-24
+	Zeptoliter Volume = liter * 1e-21
+	Attoliter  Volume = liter * 1e-18
+	Femtoliter Volume = liter * 1e-15
+	Picoliter  Volume = liter * 1e-12
+	Nanoliter  Volume = liter * 1e-9
+	Microliter Volume = liter * 1e-6
+	Milliliter Volume = liter * 1e-3
+	Centiliter Volume = liter * 1e-2
+	Deciliter  Volume = liter * 1e-1
+	Liter      Volume = liter
+	Decaliter  Volume = liter * 1e1
+	Hectoliter Volume = liter * 1e2
+	Kiloliter  Volume = liter * 1e3
+	Megaliter  Volume = liter * 1e6
+	Gigaliter  Volume = liter * 1e9
+	Teraliter  Volume = liter * 1e12
+	Petaliter  Volume = liter * 1e15
+	Exaliter   Volume = liter * 1e18
+	Zettaliter Volume = liter * 1e21
+	Yottaliter Volume = liter * 1e24
 
 	Zepoliter = Zeptoliter // Deprecated (typo)
 
 	// US
-	CubicInch    = Milliliter * 16.387064
-	CubicFoot    = CubicInch * 1728
-	CubicYard    = CubicFoot * 27
-	CubicMile    = CubicYard * 5451776000
-	CubicFurlong = CubicMile / 512
+	CubicInch    Volume = cubicInch
+	CubicFoot    Volume = cubicFoot
+	CubicYard    Volume = cubicFoot * 27
+	CubicMile    Volume = cubicFoot * 5280 * 5280 * 5280
+	CubicFurlong Volume = cubicFoot * 660 * 660 * 660
 
 	// imperial liquid
-	ImperialGallon     = Liter * 4.54609
-	ImperialQuart      = ImperialGallon / 4
-	ImperialPint       = ImperialQuart / 2
-	ImperialCup        = ImperialPint / 2
-	ImperialGill       = ImperialPint / 4
-	ImperialFluidOunce = ImperialGill / 5
-	ImperialFluidDram  = ImperialFluidOunce / 8
-	ImperialPeck       = ImperialGallon * 2
-	ImperialBushel     = ImperialPeck * 4
+	ImperialGallon     Volume = imperialGallon
+	ImperialQuart      Volume = imperialGallon / 4
+	ImperialPint       Volume = imperialGallon / 8
+	ImperialCup        Volume = imperialGallon / 16
+	ImperialGill       Volume = imperialGallon / 32
+	ImperialFluidOunce Volume = imperialGallon / 160
+	ImperialFluidDram  Volume = imperialGallon / 1280
+	ImperialPeck       Volume = imperialGallon * 2
+	ImperialBushel     Volume = imperialGallon * 8
 
 	// imperial cooking
 	ImperialTableSpoon = ImperialFluidOunce * 5 / 8
 	ImperialTeaSpoon   = ImperialTableSpoon / 3
 
 	// metric cooking
-	MetricTableSpoon = Milliliter * 15
-	MetricTeaSpoon   = Milliliter * 5
+	MetricTableSpoon Volume = liter * 0.015
+	MetricTeaSpoon   Volume = liter * 0.005
 
 	// US liquid
-	USLiquidGallon = CubicInch * 231
-	USLiquidQuart  = CubicInch * 57.75
-	USLiquidPint   = CubicInch * 28.875
-	USCup          = USLiquidPint / 2
-	USLegalCup     = Milliliter * 240
-	USGill         = Milliliter * 118.29411825
-	USFluidDram    = USFluidOunce / 8
-	USFluidOunce   = USLiquidGallon / 128
-	USTableSpoon   = USFluidOunce / 2
-	USTeaSpoon     = USTableSpoon / 3
+	USLiquidGallon Volume = usLiquidGallon
+	USLiquidQuart  Volume = usLiquidGallon / 4
+	USLiquidPint   Volume = usLiquidGallon / 8
+	USCup          Volume = usLiquidGallon / 16
+	USLegalCup     Volume = liter * 0.240
+	USGill         Volume = usLiquidGallon / 32
+	USFluidDram    Volume = usLiquidGallon / 1024
+	USFluidOunce   Volume = usLiquidGallon / 128
+	USTableSpoon   Volume = usLiquidGallon / 256
+	USTeaSpoon     Volume = usLiquidGallon / 768
 
 	// US dry
-	USDryQuart  = USDryGallon / 4
-	USBushel    = USPeck * 4
-	USPeck      = USDryGallon * 2
-	USDryGallon = CubicInch * 268.8025
-	USDryPint   = CubicInch * 33.6003125
+	USDryQuart  Volume = usDryGallon / 4
+	USBushel    Volume = usDryGallon * 8
+	USPeck      Volume = usDryGallon * 2
+	USDryGallon Volume = usDryGallon
+	USDryPint   Volume = usDryGallon / 8
 
 	// misc
-	AustralianTableSpoon = Milliliter * 20
+	AustralianTableSpoon Volume = liter * 0.020
 )
 
 // Yoctoliters returns the volume in yl
